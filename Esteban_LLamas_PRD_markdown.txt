@@ -1,0 +1,60 @@
+# Product Requirements Document (PRD)
+
+**Proyecto:** Motor Lógico de Clasificación y Dashboard en Tiempo Real (Antigravity 2)  
+**Rol:** Senior Full-Stack Developer & AI Automation Engineer  
+
+---
+
+## 1. Resumen Ejecutivo
+Este documento define la arquitectura y requisitos para construir una solución de soporte automatizado apoyada por un Motor Lógico de Inteligencia Artificial y conectada al ecosistema de **Antigravity 2**. El producto consiste en una aplicación de página única (SPA) de alta fidelidad que evalúa la intención de cada correo recibido en tiempo real, categorizando automáticamente los incidentes. El fin último es eliminar la necesidad de intermediación manual en las ventas o el soporte técnico primario de la pyme.
+
+## 2. Problema a Resolver
+Actualmente, la startup tecnológica padece de una bandeja de soporte desordenada y fricción operativa. El principal dolor identificado no reside en la incapacidad de generar demanda, sino en las horas perdidas cualificando leads de forma manual y gestionando incidencias mezcladas. Esta fricción cuesta mensualmente **2.000€ en comisiones o tiempo de intermediarios**. El proceso actual es lento, agota los recursos técnicos y perjudica la claridad del modelo de negocio.
+
+## 3. Objetivos del Producto
+* **Automatización de Triaje:** Analizar y etiquetar el 100% de los correos mediante un motor lógico de IA antes de que lleguen a un agente humano.
+* **Liberación de Tiempo:** Ahorrar un mínimo de **1 hora diaria** dedicada a tareas manuales de ventas y soporte.
+* **Recuperación Financiera (ROI):** Recuperar al menos **1.500€ mensuales** eliminando las fugas operativas por intermediarios, asegurando que la solución se pague a sí misma en los dos primeros meses.
+
+## 4. Audiencia Objetivo
+* **Perfiles Técnicos / Educadores:** Fundadores o tutores que necesitan dedicar su tiempo a enseñar y desarrollar, no a filtrar prospectos o responder dudas básicas repetitivas.
+* **Agentes de Soporte:** Especialistas de atención al cliente que requieren un Dashboard de alta fidelidad para identificar y resolver rápidamente los problemas críticos.
+
+## 5. Requisitos Funcionales
+
+| ID | Módulo | Descripción |
+| :--- | :--- | :--- |
+| **FR1** | **Clasificación de Intención** | El sistema debe omitir el ruido visual de los correos y aplicar filtrado semántico para etiquetarlos en: `FACTURACIÓN`, `ERROR`, `FUNCIONALIDAD`, `CANCELACIÓN` u `OTRO`. |
+| **FR2** | **Priorización de Caja** | En caso de ambigüedad semántica, la IA priorizará siempre la etiqueta que afecte directamente al flujo de caja o retención (`FACTURACIÓN` o `CANCELACIÓN`). |
+| **FR3** | **Control de Estados UI** | La interfaz debe manejar explícitamente 3 estados: *Cargando*, *Éxito* y *Error*. |
+| **FR4** | **Persistencia Local** | El sistema guardará el historial de correos usando `localStorage` para mitigar la pérdida de datos por desconexión. |
+| **FR5** | **Filtrado Asíncrono** | Posibilidad de filtrar los correos en la UI ocultando/mostrando elementos del DOM en milisegundos, sin recargar la SPA. |
+
+## 6. Requisitos Técnicos
+
+* **Core UI:** Arquitectura SPA contenida en un **único archivo HTML5**, con CSS y JavaScript nativo (ES6+). Sin frameworks pesados.
+* **Estética (UI/UX):** * Tema *Deep Dark* (Fondo: `#0D0F12`).
+  * Tipografías de Google: `Syne` (encabezados) y `DM Mono` (datos).
+  * Código de colores estricto para *badges*: 🔵 **Azul** (Facturación), 🔴 **Rojo** (Error), 🟠 **Ámbar** (Funcionalidad), ⚪ **Gris** (Cancelación/Otro).
+* **Conexión de Red:** Uso nativo de `fetch()` hacia los endpoints de **Antigravity 2**. Es obligatorio inyectar el header `X-Agent-ID` para la autorización.
+* **Motor Lógico (IA):** Implementación de un formulario inteligente que captura nivel técnico y necesidades. La IA filtrará el input basándose en prompts optimizados.
+
+## 7. Métricas de Éxito
+* 🎯 **Precisión del Clasificador (Accuracy):** > 95% de acierto en la categorización automática frente al criterio humano.
+* ⚡ **Tiempo de Respuesta:** Filtrado y actualización del DOM en un tiempo inferior a 100ms.
+* 💰 **Impacto Financiero:** Monitorear la recuperación progresiva de los 1.500€ mensuales, comprobando la amortización total en un ciclo de 60 días.
+
+## 8. Cronograma Tentativo
+
+* **Semana 1: Infraestructura**
+  * Modelado del webhook en Antigravity 2.
+  * Enlace con la API de Gmail y pruebas de headers `X-Agent-ID`.
+* **Semana 2: IA y Motor Lógico**
+  * Ajuste fino del prompt de clasificación de IA.
+  * Pruebas de casos límite para priorización de Facturación/Cancelación.
+* **Semana 3: Desarrollo Frontend**
+  * Maquetación del archivo HTML5 único con tema *Deep Dark*.
+  * Implementación de lógica JS y filtrado asíncrono.
+* **Semana 4: QA y Despliegue**
+  * Pruebas de estrés de `localStorage` y manejo de errores de conexión.
+  * Paso a producción y validación de las métricas de liberación de tiempo.
